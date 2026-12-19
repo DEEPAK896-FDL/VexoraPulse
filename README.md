@@ -113,6 +113,47 @@ flowchart TD
 
 ---
 
+## Tech Stack
+
+<p>
+  <img src="https://img.shields.io/badge/React-19-0B0D10?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-0B0D10?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript 5.7" />
+  <img src="https://img.shields.io/badge/Vite-6.2-0B0D10?style=flat-square&logo=vite&logoColor=FFB400" alt="Vite 6.2" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-4.0-0B0D10?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS 4.0" />
+  <img src="https://img.shields.io/badge/Framer%20Motion-12.4-0B0D10?style=flat-square&logo=framer&logoColor=FFFFFF" alt="Framer Motion" />
+  <img src="https://img.shields.io/badge/Zustand-5.0-0B0D10?style=flat-square" alt="Zustand 5.0" />
+  <img src="https://img.shields.io/badge/Recharts-2.15-0B0D10?style=flat-square" alt="Recharts 2.15" />
+  <img src="https://img.shields.io/badge/Leaflet-1.9-0B0D10?style=flat-square&logo=leaflet&logoColor=199900" alt="Leaflet 1.9" />
+  <img src="https://img.shields.io/badge/qrcode.react-4.2-0B0D10?style=flat-square" alt="qrcode.react 4.2" />
+  <img src="https://img.shields.io/badge/FastAPI-0.115+-0B0D10?style=flat-square&logo=fastapi&logoColor=1FD187" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Pydantic-v2-0B0D10?style=flat-square&logo=pydantic&logoColor=E92063" alt="Pydantic v2" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-2.0-0B0D10?style=flat-square&logo=sqlalchemy&logoColor=D71F00" alt="SQLAlchemy 2.0" />
+  <img src="https://img.shields.io/badge/PostgreSQL%20%2B%20PostGIS-16-0B0D10?style=flat-square&logo=postgresql&logoColor=4169E1" alt="PostgreSQL + PostGIS" />
+  <img src="https://img.shields.io/badge/Redis-7-0B0D10?style=flat-square&logo=redis&logoColor=FF4438" alt="Redis 7" />
+  <img src="https://img.shields.io/badge/Supabase-Auth%20%2B%20RLS-0B0D10?style=flat-square&logo=supabase&logoColor=3FCF8E" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Vitest-3.0-0B0D10?style=flat-square&logo=vitest&logoColor=6E9F18" alt="Vitest 3.0" />
+  <img src="https://img.shields.io/badge/Playwright-1.66-0B0D10?style=flat-square&logo=playwright&logoColor=2EAD33" alt="Playwright" />
+  <img src="https://img.shields.io/badge/pytest-8.3+-0B0D10?style=flat-square&logo=pytest&logoColor=0A9EDC" alt="pytest" />
+  <img src="https://img.shields.io/badge/Lighthouse-CLI-0B0D10?style=flat-square&logo=lighthouse&logoColor=F44B21" alt="Lighthouse" />
+  <img src="https://img.shields.io/badge/Docker%20Compose-v2-0B0D10?style=flat-square&logo=docker&logoColor=2496ED" alt="Docker Compose" />
+  <img src="https://img.shields.io/badge/Vercel-Frontend-0B0D10?style=flat-square&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
+</p>
+
+| Layer | Technology | Purpose |
+|-------|------------|---------|
+| **Frontend** | React `19.0`, TypeScript `5.7`, Vite `6.2` | Strict-typed SPA, code-split console & lazy-loaded modules |
+| **Frontend** | Tailwind CSS `4.0`, Framer Motion `12.4` | Utility styling and reduced-motion-safe sidebar/card transitions |
+| **Frontend** | Zustand `5.0`, Recharts `2.15` | Persisted console state, 200Hz IMU & 15s black-box telemetry charts |
+| **Frontend** | Leaflet `1.9`, `qrcode.react` `4.2` | Interactive OSM corridor map (with grid fallback) and bike `/sos` QR |
+| **Backend** | FastAPI, Pydantic `v2`, Uvicorn | REST `/api/v1/*` endpoints, schema validation, WebSocket `/ws/incidents` |
+| **Backend** | SQLAlchemy `2.0`, `redis` client | PostGIS-backed persistence & 4h ER heartbeat TTL keys (with memory fallback) |
+| **Database** | PostgreSQL `16` + PostGIS `3.4`, Redis `7` | Spherical geography (`GIST`) queries and ephemeral heartbeat expiry |
+| **Auth** | Supabase (`@supabase/supabase-js`, `PyJWT`) | Email OTP → password → role onboarding with `profiles` RLS & JWT verify |
+| **Testing** | Vitest `3.0`, Playwright `1.66`, pytest, Lighthouse | Unit/UI, cross-language `shared/test-vectors.json` parity, E2E & perf audits |
+| **DevOps** | Docker Compose, Vercel | Local multi-service stack (`docker-compose.yml`) and static frontend hosting |
+
+---
+
 ## Detection Logic, Alert Cascade & Black Box
 
 | Path | Condition | Action | Buzzer Window |

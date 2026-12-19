@@ -1,0 +1,6 @@
+# Exclude generated reports and lockfiles from GitHub repository language statistics
+docs/*.html linguist-generated=true
+docs/*.json linguist-generated=true
+docs/lighthouse-report.* linguist-generated=true
+**/package-lock.json linguist-vendored=true
+package-lock.json linguist-vendored=true
