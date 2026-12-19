@@ -8,3 +8,7 @@ logs
 playwright-report
 test-results
 .lighthouseci
+*.tsbuildinfo
+backend/.venv
+__pycache__
+.pytest_cache
