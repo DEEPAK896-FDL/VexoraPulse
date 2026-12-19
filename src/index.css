@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --vp-ink: #0B0D10;
+    --vp-paper: #F4F1EA;
+    --vp-amber: #FFB400;
+    --vp-red: #FF3B30;
+    --vp-green: #1FD187;
+  }
+
+  html {
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Bricolage Grotesque', 'Inter Tight', sans-serif;
+  }
+
+  .font-mono-telemetry {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #FFB400;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle paper grain overlay for landing page (pure SVG data URI, 0 network requests) */
+.vp-paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Custom highway signage & flight-recorder touches */
+.vp-hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #FFB400,
+    #FFB400 10px,
+    #0B0D10 10px,
+    #0B0D10 20px
+  );
+}
+
+.vp-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 180, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 180, 0, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.vp-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 13, 16, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 13, 16, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Leaflet dark ops overrides */
+.leaflet-container {
+  background: #0B0D10 !important;
+  font-family: 'Inter Tight', sans-serif;
+}
+
+.vp-dark-tiles .leaflet-tile-pane {
+  filter: invert(94%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(75%);
+}
+
+@keyframes vp-pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.vp-impact-pulse {
+  animation: vp-pulse-ring 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .vp-impact-pulse {
+    animation: none;
+  }
+}

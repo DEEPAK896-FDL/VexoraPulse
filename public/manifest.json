@@ -1,0 +1,16 @@
+{
+  "name": "VexoraPulse",
+  "short_name": "VexoraPulse",
+  "description": "Autonomous two-wheeler crash detection, severity-matched trauma-hospital routing, and privacy-preserving black-box analytics for Tamil Nadu. No rider left waiting.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0D10",
+  "theme_color": "#FFB400",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
