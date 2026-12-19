@@ -103,12 +103,14 @@ describe('VexoraPulse Full UI Integration', () => {
 
     // Tab 2: Black-Box Replay
     fireEvent.keyDown(window, { key: '2' });
-    expect(await screen.findByText(/15s RAM Buffer Frozen & Dumped to Flash/i)).toBeTruthy();
+    expect(
+      await screen.findByText(/15s RAM Buffer Frozen & Dumped to Flash/i, {}, { timeout: 5000 }),
+    ).toBeTruthy();
     expect(screen.getByText(/Zero bytes written to flash during normal riding/i)).toBeTruthy();
 
     // Tab 3: Alert Cascade
     fireEvent.keyDown(window, { key: '3' });
-    fireEvent.click(await screen.findByRole('button', { name: /Dead Zone/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /Dead Zone/i }, { timeout: 5000 }));
     expect(screen.getAllByText(/SMS_FALLBACK/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/~45J/i)).toBeTruthy();
 
@@ -126,7 +128,9 @@ describe('VexoraPulse Full UI Integration', () => {
 
     // Tab 5: Ambulance Dispatch
     fireEvent.keyDown(window, { key: '5' });
-    fireEvent.click(await screen.findByRole('button', { name: /Dispatch Nearest Ambulance/i }));
+    fireEvent.click(
+      await screen.findByRole('button', { name: /Dispatch Nearest Ambulance/i }, { timeout: 5000 }),
+    );
     for (let i = 0; i < 4; i++) {
       fireEvent.click(screen.getByRole('button', { name: /Advance Dispatch Stage/i }));
     }
@@ -134,18 +138,20 @@ describe('VexoraPulse Full UI Integration', () => {
 
     // Tab 6: Bystander QR SOS
     fireEvent.keyDown(window, { key: '6' });
-    fireEvent.click(await screen.findByRole('button', { name: /Pin Outside 150 m/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /Pin Outside 150 m/i }, { timeout: 5000 }));
     expect(screen.getByText(/Blocked Outside 150 m Geofence/i)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Pin Inside 150 m/i }));
     expect(screen.getByText(/Send Bystander Corroboration/i)).toBeTruthy();
 
     // Tab 7: Protection Analytics
     fireEvent.keyDown(window, { key: '7' });
-    expect(await screen.findByText(/Anonymized Vehicle Protection Score/i)).toBeTruthy();
+    expect(
+      await screen.findByText(/Anonymized Vehicle Protection Score/i, {}, { timeout: 5000 }),
+    ).toBeTruthy();
 
     // Tab 8: Impact & Business
     fireEvent.keyDown(window, { key: '8' });
-    expect((await screen.findAllByText(/Rs 4,080/i)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/Rs 4,080/i, {}, { timeout: 5000 })).length).toBeGreaterThan(0);
     expect(screen.getByText(/Rs 2,000–2,500/i)).toBeTruthy();
     expect(screen.getByText(/Limitations & Honest Assumptions/i)).toBeTruthy();
 

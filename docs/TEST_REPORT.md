@@ -1,48 +1,51 @@
 # VexoraPulse Test & Verification Report
 
-## 1. Automated Unit & UI Integration Tests (`npm test`)
+## 1. Frontend Tests (`cd frontend && npm test`)
 
-Test runner: **Vitest v3.2.7** (`jsdom` environment) — **28 / 28 PASS**
+Test runner: **Vitest v3.2.7** (`jsdom` environment) — **44 / 44 PASS** (5 files)
 
-- **Engine Unit Tests** (`src/engine/__tests__/engine.test.ts` — 18 tests): Crash classifier presets & boundaries (`4G`, `7G`, `60°`, `5°/s`, `10s` sustain), `≤160`-char SMS payload & webhook round-trip, `5F / 5.4V / ~45J` supercap drain, `150 m` bystander geofence, explainable hospital triage with fictionalized illustrative names (`Divert/Full`, `4h` TTL expiry), Black-Box flash dump (`0` trips logged), BOM (`Rs 4,080`), CSV (`vexorapulse_corridor_data.csv`).
-- **Auth & Role Validators** (`src/features/auth/__tests__/validators.test.ts` — 6 tests): Email, 6–8 digit OTP, password length/confirm/strength, full name, generic/429/expired error mapping, and exact allowed tab IDs for `rider`, `ambulance`, `hospital_er`, `control_room`, `analyst`, `judge`.
-- **UI Integration Tests** (`src/App.test.tsx` — 4 tests): Landing Page (`Run Crash` hero, `READY` idle Golden Hour Clock) → Judge Demo → Console transition, Decision Lab presets & Path A cancel, all 8 sidebar tabs & `[` toggle, City Switching, Demo Mode, and Reset.
+- `src/engine/__tests__/engine.test.ts` (**18 tests**): Crash classifier presets & boundaries, `≤160`-char SMS payload, supercap math, `150 m` geofence, explainable triage (`Divert/Full`, `4h` TTL), Black-Box flash dump, BOM (`Rs 4,080`), CSV export.
+- `src/engine/__tests__/parity.test.ts` (**14 tests**): Shared `shared/test-vectors.json` parity (all 4 presets, `4G`/`7G`/`60°`/`5°/s` boundaries, SMS round-trip, `149/150/151 m` geofence, `3h59m/4h01m` heartbeat expiry).
+- `src/features/auth/__tests__/validators.test.ts` (**6 tests**): Email, 6–8 digit OTP, password strength/confirm, full name, error mapping, role tab permissions.
+- `src/api/__tests__/adapter.test.ts` (**2 tests**): `SimulationAdapter` classification and `ApiAdapter` offline fallback callback.
+- `src/App.test.tsx` (**4 tests**): Landing → Judge Demo → Console, Decision Lab presets & cancel, all 8 tabs & `[` toggle, City Switching, Demo Mode, Reset.
 
 ---
 
-## 2. Live Headless Chromium E2E Tests (`npx playwright test`)
+## 2. Backend Tests (`cd backend && .\.venv\Scripts\pytest.exe -v`)
+
+Test runner: **pytest 9.2.0** (Python 3.14.2) — **18 / 18 PASS**
+
+- `tests/test_parity.py` (**14 tests**): Loads `shared/test-vectors.json` and verifies 100% parity with the TypeScript engine.
+- `tests/test_api.py` (**4 tests**): `/api/v1/health`, `/classify`, `/ingest`, `/ingest/sms`, `/triage` + `/divert` + `/heartbeat`, `/bystander/verify`, `/analytics/corridors`, `/analytics/export.csv`.
+
+---
+
+## 3. Live Headless Chromium E2E (`cd frontend && npx playwright test`)
 
 Runner: **Playwright** (`@playwright/test`, Chromium `161.0.8219.4` against `npm run preview` at `http://127.0.0.1:4173`) — **9 / 9 PASS**
 
-### Core App & Responsive (`e2e/vexorapulse.spec.ts` — 2 tests)
-- Full UI, `Run Crash` 15s hero, 7-stage `ChainStrip` with `SIM MM:SS · demo x20` simulated clock, Decision Lab circuit + WebAudio toggle, Triage cards & `Divert/Full` + `4h` fast-forward, Dispatch to ER arrival, Bystander QR `window.location.origin + /sos`, public `/sos` route with `"Use my real GPS"` + collapsible `"Demo controls"`, CSV export, `1440`/`1024`/`390` screenshots, zero app console errors.
-- Full 90-second scripted Demo Mode start-to-finish stopping Golden Hour Clock.
-
-### Auth & Role Views (`e2e/auth.spec.ts` — 7 tests, Supabase network mocked)
-1. `"Auth not configured"` banner when env vars are missing, Judge Demo full access, protected `/console` redirect, and public `/sos` access without login.
-2. Full Sign-Up flow: Email → 6–8 digit OTP entry + 60s resend countdown + wrong/expired code error → Set Password + strength meter → Profile + Role selection (`rider` → tabs `1, 2, 6`) → Sign Out.
-3–7. Role-based sidebar tab visibility verified for all 5 selectable roles: `rider` (`1,2,6`), `ambulance` (`4,5`), `hospital_er` (`4,5`), `control_room` (`1–8`), `analyst` (`7,8`).
-
-### Screenshots (`docs/screenshots/` — 15 files)
-- `landing-1440.png`, `console-1440.png`, `decision-lab-1440.png`, `triage-1440.png`
-- `auth-login-1440.png`, `auth-roles-1440.png`
-- `role-rider-1440.png`, `role-ambulance-1440.png`, `role-hospital-er-1440.png`, `role-control-room-1440.png`, `role-analyst-1440.png`
-- `console-1024.png`
-- `console-390.png`, `bystander-qr-390.png`, `public-sos-390.png`
+- `e2e/vexorapulse.spec.ts` (**2 tests**): Full UI, `Run Crash` hero, 7-stage `ChainStrip` (`SIM MM:SS · demo x20`), Decision Lab circuit, Triage, Dispatch, Bystander QR + `/sos` GPS, CSV export, `1440`/`1024`/`390` screenshots, and full 90s Demo Mode.
+- `e2e/auth.spec.ts` (**7 tests**, Supabase mocked): `"Auth not configured"`, Judge Demo, `/console` redirect, Sign-Up OTP/password/profile/sign-out, and role-based tab visibility for all 5 roles.
 
 ---
 
-## 3. Lighthouse Audit (`npm run preview`)
+## 4. Live Frontend `api` Mode + `uvicorn` Integration
 
-- **Performance**: `81` (FCP `0.9 s`, LCP `0.9 s`, Speed Index `1.9 s`, TBT `690 ms`, CLS `0.094`)
-- **Accessibility**: `98`
-- **Best Practices**: `100`
-- **SEO**: `91`
+- Started `uvicorn app.main:app --host 127.0.0.1 --port 8000` and `vite --host 127.0.0.1 --port 5173` with `VITE_DATA_SOURCE=api` and `VITE_API_URL=http://127.0.0.1:8000`.
+- Verified in headless Chromium: toggling `Divert/Full` sent `POST http://127.0.0.1:8000/api/v1/hospitals/cbe-peelamedu-er/divert` -> **`200 OK`**, with `api-offline-chip` count = **`0`**.
+- Verified live `uvicorn` JSON responses for `/api/v1/health`, `/classify`, `/triage`, `/bystander/verify`, and `/analytics/corridors`.
+
+---
+
+## 5. Lighthouse Audit (`cd frontend && npm run preview`)
+
+- **Performance**: `79` (FCP `0.9 s`, LCP `0.9 s`, Speed Index `2.1 s`, TBT `780 ms`, CLS `0.096`)
+- **Accessibility**: `98` | **Best Practices**: `100` | **SEO**: `91`
 - Reports saved at `docs/lighthouse-report.report.html` and `docs/lighthouse-report.report.json`.
 
 ---
 
-## 4. TypeScript Strictness & Production Build (`npm run build`)
+## 6. Explicitly UNTESTED
 
-- `tsconfig.json` confirmed with `"strict": true`, `"noUnusedLocals": true`, `"noUnusedParameters": true`.
-- `tsc -b && vite build` succeeded with **0 errors**.
+- **Docker Compose & Live PostgreSQL + PostGIS (`docker compose up`)**: **UNTESTED** because `docker` is not installed on this Windows host. `database/schema.sql`, `database/seed.sql`, and `docker-compose.yml` were authored and reviewed statically, and the backend ran against its in-memory repository fallback.
