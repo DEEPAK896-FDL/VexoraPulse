@@ -14,9 +14,11 @@
   </p>
 
   <p>
-    <!-- TODO: LIVE_DEMO_URL -->
-    <strong>Live Demo:</strong> <em><!-- TODO: LIVE_DEMO_URL --> (Deploy <code>frontend/</code> on Vercel with Root Directory = <code>frontend</code>)</em>
+    <strong>Live Demo:</strong> <a href="https://vexorapulse.vercel.app">https://vexorapulse.vercel.app</a> &nbsp;·&nbsp;
+    <strong>API:</strong> <a href="https://vexorapulse.onrender.com">https://vexorapulse.onrender.com</a>
+    (<a href="https://vexorapulse.onrender.com/docs">/docs</a> · <a href="https://vexorapulse.onrender.com/api/v1/health">/api/v1/health</a>)
   </p>
+  <p><sub>Free-tier backend; may take up to a minute to wake on first request. The web demo runs in simulation mode and does not depend on it.</sub></p>
 </div>
 
 ---
@@ -35,7 +37,7 @@
 
 ## Judge's 90-Second Tour
 
-1. **Open the app** (`http://localhost:5173` in simulation mode — zero API keys required).
+1. **Open the app** ([`https://vexorapulse.vercel.app`](https://vexorapulse.vercel.app) or `http://localhost:5173` in simulation mode — zero API keys required).
 2. **Press `Run Crash`** on the landing flight-recorder card to watch the 15-second crash-to-ER sequence end on `Alert sent · ER matched · SIM 14 min vs 52 min manual (modelled)`.
 3. **Click `Enter Live Console` → `Continue as Judge (no login)`** to unlock all 8 operations tabs.
 4. **Open Tab 1 (`Decision Lab`)** and click the 4 presets (`Pothole`, `Flyover GPS drift`, `Slide/Fall` with the `"I'm OK"` cancel button, and `High-speed ejection`).
@@ -179,7 +181,8 @@ flowchart TD
 | Black-Box Ring Buffer & Demo Mode | **Simulated** | In-browser 15s waveform & 90s scripted autoplay (`SIM x20` clock) |
 | Hospital & Ambulance Datasets | **Simulated** | Fictional `"illustrative"` coordinates/capacities for 4 Tamil Nadu cities |
 | ESP32-S3 Firmware & Supercap Bench | **Designed only** | Hardware architecture & BOM specified; physical bench validation pending |
-| Docker Compose + Live PostGIS | **Implemented / Untested** | Configs & SQL written; execution untested locally (`docker` not installed) |
+| FastAPI Backend (`backend/`) | **Deployed (free tier, in-memory storage)** | Hosted at `https://vexorapulse.onrender.com` (`/docs`, `/api/v1/health`) |
+| PostgreSQL + PostGIS & Redis (`database/`) | **Schema and seed provided; not connected in the hosted demo** | `database/schema.sql`, `database/seed.sql`, and `docker-compose.yml` included |
 
 ---
 
