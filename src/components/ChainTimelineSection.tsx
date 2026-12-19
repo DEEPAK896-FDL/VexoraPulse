@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import {
   Activity,
   AlertTriangle,
@@ -7,6 +6,7 @@ import {
   Radio,
   ShieldCheck,
 } from 'lucide-react';
+import { DATA_SOURCES } from '../data/sources';
 
 interface ChainLink {
   number: string;
@@ -16,7 +16,7 @@ interface ChainLink {
   fixDescription: string;
   statValue: string;
   statLabel: string;
-  sourcePlaceholder: string;
+  citation: string;
   icon: React.ReactNode;
   accent: string;
 }
@@ -25,52 +25,52 @@ const CHAIN_LINKS: ChainLink[] = [
   {
     number: '01',
     title: 'Unconscious Rider',
-    brokenLink: "An unconscious or pinned rider can't unlock a phone or dial 108.",
+    brokenLink: "Pinned or unconscious riders can't unlock a phone or dial 108.",
     fixTitle: 'Autonomous 200Hz Chassis IMU',
     fixDescription:
-      'Dual-path crash classifier runs directly on the bike-mounted MCU. Path A verifies 4–7G + >60° lean + <5°/s immobility for 10s with a 15s 85dB handlebar cancel window; Path B fires immediately on >7G impact + immobility.',
-    statValue: '14–22 min',
-    statLabel: 'Typical delay before first emergency call on late-night highways',
-    sourcePlaceholder: 'Source: [MoRTH/NCRB report, year]',
+      'Path A: 4–7G + >60° lean + <5°/s for 10s → 15s 85dB cancel window. Path B: >7G + <5°/s → immediate alert.',
+    statValue: DATA_SOURCES.unconscious_delay.statValue,
+    statLabel: DATA_SOURCES.unconscious_delay.statLabel,
+    citation: DATA_SOURCES.unconscious_delay.citation,
     icon: <AlertTriangle className="w-5 h-5" />,
     accent: '#FF3B30',
   },
   {
     number: '02',
     title: 'False Alarms & Blind Spots',
-    brokenLink: 'Potholes, flyover GPS multipath drift, and upright ejections defeat naive triggers.',
-    fixTitle: 'Physics-Gated Verdict Trace',
+    brokenLink: 'Potholes, flyover GPS drift, and upright ejections defeat naive apps.',
+    fixTitle: 'Physics-Gated Logic Circuit',
     fixDescription:
-      'GPS speed jumps without physical G-force are rejected. Potholes fail the immobility gate. Abrupt >7G impact + <5°/s immobility triggers even if the bike remains upright (bike-mounted sensor; helmet BLE = future work).',
-    statValue: '0',
-    statLabel: 'False dispatches from GPS-only drift or 3.2G pothole jolts',
-    sourcePlaceholder: 'Source: [MoRTH/NCRB report, year]',
+      'GPS jumps without IMU impact are rejected; >7G + immobility triggers even if upright (bike-mounted sensor; helmet BLE = future work).',
+    statValue: DATA_SOURCES.false_alarms.statValue,
+    statLabel: DATA_SOURCES.false_alarms.statLabel,
+    citation: DATA_SOURCES.false_alarms.citation,
     icon: <Activity className="w-5 h-5" />,
     accent: '#FFB400',
   },
   {
     number: '03',
-    title: 'Dead Zones & Wrong Hospitals',
-    brokenLink: '4G dead zones drop alerts, and nearest-hospital routing dumps critical riders at clinics without CT or Blood Bank.',
-    fixTitle: '4G -> ≤160-char SMS + 4h ER Heartbeat',
+    title: 'Dead Zones & Wrong ERs',
+    brokenLink: '4G dead zones drop alerts; nearest-hospital routing lacks CT or Blood Bank.',
+    fixTitle: '4G → ≤160c SMS + 4h ER Heartbeat',
     fixDescription:
-      'Three 4G HTTPS retries in 5s auto-fallback to a compressed ≤160-char SMS powered by a 5F / 5.4V (~45J) supercap (~10s TX). Explainable triage matches severity to live ICU, CT & blood bank capacity with 4h auto-expiry.',
-    statValue: '≤160 chars',
-    statLabel: 'Compressed GSM fallback payload when 4G fails in highway dead zones',
-    sourcePlaceholder: 'Source: [MoRTH/NCRB report, year]',
+      '3 HTTPS retries in 5s fallback to ≤160-char SMS on a 5F/5.4V (~45J) supercap (~10s TX). Explainable triage auto-expires stale ERs after 4h.',
+    statValue: DATA_SOURCES.sms_fallback.statValue,
+    statLabel: DATA_SOURCES.sms_fallback.statLabel,
+    citation: DATA_SOURCES.sms_fallback.citation,
     icon: <Radio className="w-5 h-5" />,
     accent: '#FFB400',
   },
   {
     number: '04',
-    title: 'Zero Privacy-Safe Black Box',
-    brokenLink: 'Continuous GPS tracking invades rider privacy, leaving insurers and highway engineers without crash-vector evidence.',
+    title: 'No Privacy-Safe Black Box',
+    brokenLink: 'Continuous GPS tracking invades rider privacy.',
     fixTitle: '15s RAM Ring-Buffer, 0 Routine Bytes',
     fixDescription:
-      'Telemetry overwrites in volatile RAM every 15 seconds—zero bytes written to flash during normal riding. Only on crash trigger is the 15s pre-crash braking & impact vector dumped to flash and anonymized for corridor black-spot mapping.',
-    statValue: '0 B',
-    statLabel: 'Written to flash during normal riding (15s volatile RAM ring-buffer)',
-    sourcePlaceholder: 'Source: [MoRTH/NCRB report, year]',
+      'Overwrites in volatile RAM every 15s (0 B to flash during normal riding); dumps pre-crash vector only on crash trigger.',
+    statValue: DATA_SOURCES.privacy_zero_bytes.statValue,
+    statLabel: DATA_SOURCES.privacy_zero_bytes.statLabel,
+    citation: DATA_SOURCES.privacy_zero_bytes.citation,
     icon: <ShieldCheck className="w-5 h-5" />,
     accent: '#1FD187',
   },
@@ -85,30 +85,28 @@ const ChainTimelineSection: React.FC<ChainTimelineSectionProps> = ({
   activeIndex,
   onEnterConsole,
 }) => {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <div className="grid lg:grid-cols-12 gap-10">
+    <div className="grid lg:grid-cols-12 gap-8">
       {/* Sticky Progress Rail */}
       <aside className="lg:col-span-4">
-        <div className="lg:sticky lg:top-24 space-y-4">
-          <div className="text-xs font-mono-telemetry uppercase tracking-widest text-[#0B0D10]/60">
+        <div className="lg:sticky lg:top-24 space-y-3">
+          <div className="text-xs font-mono-telemetry uppercase tracking-widest text-[#1F242D]">
             The 4 Broken Links
           </div>
           <h2 className="font-display text-2xl font-bold">
             Why riders lose the Golden Hour
           </h2>
-          <div className="space-y-2 pt-2">
+          <div className="space-y-2 pt-1">
             {CHAIN_LINKS.map((link, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <a
                   key={link.number}
                   href={`#link-${link.number}`}
-                  className={`flex items-center gap-3 p-3 rounded-md border transition-all ${
+                  className={`flex items-center gap-3 p-2.5 rounded-md border transition-all ${
                     isActive
                       ? 'bg-[#0B0D10] text-[#F4F1EA] border-[#0B0D10] shadow-md'
-                      : 'bg-white/60 text-[#0B0D10]/75 border-[#0B0D10]/15 hover:bg-white'
+                      : 'bg-white text-[#0B0D10] border-[#0B0D10]/20 hover:bg-[#F4F1EA]'
                   }`}
                 >
                   <span
@@ -128,46 +126,37 @@ const ChainTimelineSection: React.FC<ChainTimelineSectionProps> = ({
         </div>
       </aside>
 
-      {/* Animated Timeline Cards */}
-      <div className="lg:col-span-8 space-y-8">
+      {/* Tightened Timeline Cards */}
+      <div className="lg:col-span-8 space-y-6">
         {CHAIN_LINKS.map((link, idx) => (
-          <motion.article
+          <article
             key={link.number}
             id={`link-${link.number}`}
             data-chain-index={idx}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.35 }}
-            className="rounded-xl border-2 border-[#0B0D10] bg-white p-6 sm:p-8 shadow-sm"
+            className="rounded-xl border-2 border-[#0B0D10] bg-white p-5 sm:p-6 shadow-sm"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="inline-flex items-center gap-2 font-mono-telemetry text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#0B0D10] text-[#F4F1EA]">
                 <span style={{ color: link.accent }}>{link.icon}</span>
-                Broken Link {link.number} · {link.title}
+                Link {link.number} · {link.title}
               </div>
-              <span className="text-xs font-mono-telemetry text-[#0B0D10]/60">
-                {link.sourcePlaceholder}
+              <span className="text-[11px] font-mono-telemetry text-[#1F242D]">
+                {link.citation}
               </span>
             </div>
 
-            <p className="text-base sm:text-lg font-semibold text-[#B42318] mb-4">
+            <p className="text-sm sm:text-base font-semibold text-[#B42318] mb-3">
               Problem: {link.brokenLink}
             </p>
 
-            <div className="p-4 rounded-lg bg-[#F4F1EA] border border-[#0B0D10]/15 mb-5">
-              <div className="text-xs font-mono-telemetry uppercase tracking-wider text-[#0B0D10]/60 mb-1">
-                VexoraPulse Engineering Response
-              </div>
-              <h3 className="font-display text-xl font-bold mb-1.5">{link.fixTitle}</h3>
-              <p className="text-sm sm:text-base text-[#0B0D10]/80 leading-relaxed">
-                {link.fixDescription}
-              </p>
+            <div className="p-3.5 rounded-lg bg-[#F4F1EA] border border-[#0B0D10]/15 mb-4">
+              <h3 className="font-display text-lg font-bold mb-1">{link.fixTitle}</h3>
+              <p className="text-sm text-[#1F242D] leading-relaxed">{link.fixDescription}</p>
             </div>
 
-            <div className="flex items-baseline gap-4 border-t border-[#0B0D10]/10 pt-4">
+            <div className="flex items-baseline gap-3 border-t border-[#0B0D10]/10 pt-3">
               <span
-                className="font-mono-telemetry text-3xl sm:text-4xl font-bold"
+                className="font-mono-telemetry text-2xl sm:text-3xl font-bold"
                 style={{
                   color:
                     link.accent === '#1FD187'
@@ -179,32 +168,28 @@ const ChainTimelineSection: React.FC<ChainTimelineSectionProps> = ({
               >
                 {link.statValue}
               </span>
-              <span className="text-sm text-[#0B0D10]/75">{link.statLabel}</span>
+              <span className="text-xs sm:text-sm text-[#1F242D]">{link.statLabel}</span>
             </div>
-          </motion.article>
+          </article>
         ))}
 
         {/* Bottom CTA */}
-        <div className="rounded-xl border-2 border-[#0B0D10] bg-[#0B0D10] text-[#F4F1EA] p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="rounded-xl border-2 border-[#0B0D10] bg-[#0B0D10] text-[#F4F1EA] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <div className="font-mono-telemetry text-xs text-[#FFB400] uppercase tracking-wider mb-1">
-              Interactive Hardware &amp; Dispatch Simulator
-            </div>
-            <h3 className="font-display text-2xl font-bold">
+            <h3 className="font-display text-xl font-bold">
               Inspect every link in the live ops console
             </h3>
-            <p className="text-sm text-white/70 mt-1">
-              Test Path A/B thresholds, 4G-to-SMS failover, 4h hospital TTL expiry, and 150 m
-              bystander geofencing.
+            <p className="text-xs sm:text-sm text-white/75 mt-1">
+              Test Path A/B logic gates, 4G-to-SMS failover, 4h hospital TTL, and /sos geofencing.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onEnterConsole(false)}
-            className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#FFB400] text-[#0B0D10] font-display font-bold text-base hover:bg-[#ffc333] transition-colors cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#FFB400] text-[#0B0D10] font-display font-bold text-sm hover:bg-[#ffc333] transition-colors cursor-pointer"
           >
             Enter Live Console
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>

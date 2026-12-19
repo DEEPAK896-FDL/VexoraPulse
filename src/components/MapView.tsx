@@ -210,7 +210,7 @@ export const MapView: React.FC = () => {
 
     const ambIcon = L.divIcon({
       className: 'vp-amb-pin',
-      html: `<div style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:5px;background:#FFB400;color:#0B0D10;border:1.5px solid #0B0D10;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;white-space:nowrap;"><span style="width:6px;height:6px;border-radius:9999px;background:#FF3B30;"></span>108 ${assignedAmb.type}</div>`,
+      html: `<div style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:5px;background:#FFB400;color:#0B0D10;border:1.5px solid #0B0D10;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;white-space:nowrap;"><span style="width:6px;height:6px;border-radius:9999px;background:#FF3B30;"></span>AMB ${assignedAmb.type}</div>`,
       iconSize: [70, 22],
       iconAnchor: [35, 11],
     });
@@ -277,11 +277,12 @@ export const MapView: React.FC = () => {
       />
 
       {/* Map Mode & Legend Overlay */}
-      <div className="absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-2">
+      <div className="absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-2 select-none">
         <button
           type="button"
           onClick={() => setOfflineMapMode(!offlineMapMode)}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#0B0D10]/95 border border-white/20 text-xs font-mono-telemetry text-[#F4F1EA] hover:border-[#FFB400] transition-colors cursor-pointer"
+          onMouseDown={(e) => e.preventDefault()}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#0B0D10]/95 border border-white/20 text-xs font-mono-telemetry text-[#F4F1EA] hover:border-[#FFB400] transition-colors cursor-pointer select-none"
         >
           {offlineMapMode ? (
             <>
@@ -296,7 +297,7 @@ export const MapView: React.FC = () => {
           )}
         </button>
 
-        <div className="hidden sm:flex items-center gap-3 px-2.5 py-1.5 rounded-md bg-[#0B0D10]/95 border border-white/15 text-[11px] font-mono-telemetry text-white/85">
+        <div className="hidden sm:flex items-center gap-3 px-2.5 py-1.5 rounded-md bg-[#0B0D10]/95 border border-white/15 text-[11px] font-mono-telemetry text-white/85 select-none">
           <span className="inline-flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-[#1FD187]" /> Rider
           </span>
@@ -304,7 +305,7 @@ export const MapView: React.FC = () => {
             <span className="w-2 h-2 rounded-full bg-[#FF3B30]" /> Crash
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-sm bg-[#FFB400]" /> 108 / ER
+            <span className="w-2 h-2 rounded-sm bg-[#FFB400]" /> Amb / ER
           </span>
         </div>
       </div>

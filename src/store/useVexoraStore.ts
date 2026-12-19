@@ -89,10 +89,11 @@ export interface VexoraStore {
   crashCoords: LatLng;
   bikeId: string;
 
-  // Golden Hour Clock
+  // Golden Hour Clock (labelled simulated clock: 1 real sec = simSpeedFactor simulated sec)
   goldenHourRunning: boolean;
   goldenHourElapsedSec: number;
   goldenHourStopped: boolean;
+  simSpeedFactor: number;
   baselineAssumptions: GoldenHourBaselineAssumptions;
 
   // Black-Box Replay
@@ -163,6 +164,7 @@ export interface VexoraStore {
   setBlackBoxScrubber: (index: number) => void;
 
   updateBaselineAssumptions: (partial: Partial<GoldenHourBaselineAssumptions>) => void;
+  setSimSpeedFactor: (factor: number) => void;
   updateImpactAssumptions: (partial: Partial<ImpactAssumptions>) => void;
 
   startDemoMode: () => void;
@@ -204,6 +206,7 @@ export const useVexoraStore = create<VexoraStore>((set, get) => ({
   goldenHourRunning: false,
   goldenHourElapsedSec: 0,
   goldenHourStopped: false,
+  simSpeedFactor: 20,
   baselineAssumptions: { ...DEFAULT_BASELINE_ASSUMPTIONS },
 
   blackBox: createInitialBlackBoxState(initialTelemetry),
@@ -578,6 +581,9 @@ export const useVexoraStore = create<VexoraStore>((set, get) => ({
       baselineAssumptions: { ...s.baselineAssumptions, ...partial },
     })),
 
+  setSimSpeedFactor: (factor) =>
+    set({ simSpeedFactor: Math.max(1, Math.min(60, Math.round(factor))) }),
+
   updateImpactAssumptions: (partial) =>
     set((s) => ({
       impactAssumptions: { ...s.impactAssumptions, ...partial },
@@ -600,9 +606,9 @@ export const useVexoraStore = create<VexoraStore>((set, get) => ({
   tickSecond: () => {
     const state = get();
 
-    // 1. Golden hour clock
+    // 1. Golden hour simulated clock (1 real sec = simSpeedFactor simulated sec)
     if (state.goldenHourRunning && !state.goldenHourStopped) {
-      set({ goldenHourElapsedSec: state.goldenHourElapsedSec + 1 });
+      set({ goldenHourElapsedSec: state.goldenHourElapsedSec + state.simSpeedFactor });
     }
 
     // 2. Buzzer 15s countdown for Path A

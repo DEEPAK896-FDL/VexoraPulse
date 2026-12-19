@@ -14,9 +14,9 @@ export const CITIES: Record<CityId, CityConfig> = {
     ],
     hospitals: [
       {
-        id: 'cbe-kmch',
+        id: 'cbe-east-trauma',
         city: 'coimbatore',
-        name: 'KMCH Trauma Center (Illustrative)',
+        name: 'East Corridor Trauma Center (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 11.0385, lng: 77.0398 },
         icuBedsAvailable: 6,
@@ -27,9 +27,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'cbe-psg',
+        id: 'cbe-peelamedu-er',
         city: 'coimbatore',
-        name: 'PSG Hospitals Peelamedu (Illustrative)',
+        name: 'Noyyal Valley Medical ER (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 11.0221, lng: 77.0073 },
         icuBedsAvailable: 4,
@@ -40,9 +40,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'cbe-cmch',
+        id: 'cbe-central-er',
         city: 'coimbatore',
-        name: 'Coimbatore Medical College ER (Illustrative)',
+        name: 'South Ring Trauma Institute (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 10.9956, lng: 76.9698 },
         icuBedsAvailable: 2,
@@ -53,9 +53,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'cbe-ganga',
+        id: 'cbe-west-ortho',
         city: 'coimbatore',
-        name: 'Ganga Trauma & Ortho (Illustrative)',
+        name: 'West Bypass Ortho & Trauma (Illustrative)',
         tier: 'Level-2 Trauma',
         coords: { lat: 11.0195, lng: 76.9512 },
         icuBedsAvailable: 3,
@@ -82,7 +82,7 @@ export const CITIES: Record<CityId, CityConfig> = {
     ambulances: [
       {
         id: 'amb-cbe-1',
-        callsign: '108-CBE-ALS-04',
+        callsign: 'SIM-AMB-CBE-01',
         city: 'coimbatore',
         type: 'ALS',
         coords: { lat: 11.0132, lng: 76.9685 },
@@ -91,7 +91,7 @@ export const CITIES: Record<CityId, CityConfig> = {
       },
       {
         id: 'amb-cbe-2',
-        callsign: '108-CBE-BLS-11',
+        callsign: 'SIM-AMB-CBE-02',
         city: 'coimbatore',
         type: 'BLS',
         coords: { lat: 11.036, lng: 77.012 },
@@ -148,9 +148,9 @@ export const CITIES: Record<CityId, CityConfig> = {
     ],
     hospitals: [
       {
-        id: 'maa-rgggh',
+        id: 'maa-north-trauma',
         city: 'chennai',
-        name: 'Rajiv Gandhi Govt General Trauma (Illustrative)',
+        name: 'Marina Central Trauma Hospital (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 13.0815, lng: 80.2762 },
         icuBedsAvailable: 8,
@@ -161,9 +161,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'maa-apollo-greams',
+        id: 'maa-adyar-er',
         city: 'chennai',
-        name: 'Greams Rd Trauma Institute (Illustrative)',
+        name: 'Adyar River Trauma Institute (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 13.0632, lng: 80.2516 },
         icuBedsAvailable: 5,
@@ -174,9 +174,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'maa-miot',
+        id: 'maa-west-ring',
         city: 'chennai',
-        name: 'Manapakkam Trauma & Ortho (Illustrative)',
+        name: 'West Ring Trauma & Ortho (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 13.0211, lng: 80.1852 },
         icuBedsAvailable: 4,
@@ -187,9 +187,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'maa-royapettah',
+        id: 'maa-east-wing',
         city: 'chennai',
-        name: 'Royapettah Emergency Wing (Illustrative)',
+        name: 'Coastal Emergency Wing (Illustrative)',
         tier: 'Level-2 Trauma',
         coords: { lat: 13.0539, lng: 80.2642 },
         icuBedsAvailable: 2,
@@ -203,7 +203,7 @@ export const CITIES: Record<CityId, CityConfig> = {
     ambulances: [
       {
         id: 'amb-maa-1',
-        callsign: '108-MAA-ALS-09',
+        callsign: 'SIM-AMB-MAA-01',
         city: 'chennai',
         type: 'ALS',
         coords: { lat: 13.0188, lng: 80.2282 },
@@ -212,7 +212,7 @@ export const CITIES: Record<CityId, CityConfig> = {
       },
       {
         id: 'amb-maa-2',
-        callsign: '108-MAA-BLS-22',
+        callsign: 'SIM-AMB-MAA-02',
         city: 'chennai',
         type: 'BLS',
         coords: { lat: 13.0525, lng: 80.2441 },
@@ -268,9 +268,9 @@ export const CITIES: Record<CityId, CityConfig> = {
     ],
     hospitals: [
       {
-        id: 'ixm-grh',
+        id: 'ixm-vaigai-trauma',
         city: 'madurai',
-        name: 'Govt Rajaji Hospital Trauma Block (Illustrative)',
+        name: 'Vaigai North Trauma Center (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 9.9284, lng: 78.1355 },
         icuBedsAvailable: 7,
@@ -281,9 +281,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'ixm-meenakshi',
+        id: 'ixm-ring-er',
         city: 'madurai',
-        name: 'Utthangudi Mission Trauma (Illustrative)',
+        name: 'Ring Road Emergency Hospital (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 9.9482, lng: 78.1635 },
         icuBedsAvailable: 5,
@@ -294,9 +294,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'ixm-velammal',
+        id: 'ixm-south-er',
         city: 'madurai',
-        name: 'Anuppanadi Medical ER (Illustrative)',
+        name: 'South Bypass Medical ER (Illustrative)',
         tier: 'Level-2 Trauma',
         coords: { lat: 9.8981, lng: 78.1495 },
         icuBedsAvailable: 3,
@@ -310,7 +310,7 @@ export const CITIES: Record<CityId, CityConfig> = {
     ambulances: [
       {
         id: 'amb-ixm-1',
-        callsign: '108-IXM-ALS-02',
+        callsign: 'SIM-AMB-IXM-01',
         city: 'madurai',
         type: 'ALS',
         coords: { lat: 9.9315, lng: 78.1372 },
@@ -319,7 +319,7 @@ export const CITIES: Record<CityId, CityConfig> = {
       },
       {
         id: 'amb-ixm-2',
-        callsign: '108-IXM-BLS-07',
+        callsign: 'SIM-AMB-IXM-02',
         city: 'madurai',
         type: 'BLS',
         coords: { lat: 9.9142, lng: 78.1185 },
@@ -364,9 +364,9 @@ export const CITIES: Record<CityId, CityConfig> = {
     ],
     hospitals: [
       {
-        id: 'trz-mgmgh',
+        id: 'trz-delta-trauma',
         city: 'trichy',
-        name: 'MGM Govt Hospital Trauma Center (Illustrative)',
+        name: 'Kaveri Delta Trauma Center (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 10.8125, lng: 78.6789 },
         icuBedsAvailable: 6,
@@ -377,9 +377,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'trz-kauvery',
+        id: 'trz-rockfort-er',
         city: 'trichy',
-        name: 'Tennur Critical Trauma Care (Illustrative)',
+        name: 'Rockfort Central ER (Illustrative)',
         tier: 'Level-1 Trauma',
         coords: { lat: 10.8162, lng: 78.6884 },
         icuBedsAvailable: 4,
@@ -390,9 +390,9 @@ export const CITIES: Record<CityId, CityConfig> = {
         isIllustrative: true,
       },
       {
-        id: 'trz-apollo',
+        id: 'trz-highway-east',
         city: 'trichy',
-        name: 'Ariyamangalam Highway ER (Illustrative)',
+        name: 'Highway East Trauma Care (Illustrative)',
         tier: 'Level-2 Trauma',
         coords: { lat: 10.8012, lng: 78.7265 },
         icuBedsAvailable: 2,
@@ -406,7 +406,7 @@ export const CITIES: Record<CityId, CityConfig> = {
     ambulances: [
       {
         id: 'amb-trz-1',
-        callsign: '108-TRZ-ALS-03',
+        callsign: 'SIM-AMB-TRZ-01',
         city: 'trichy',
         type: 'ALS',
         coords: { lat: 10.809, lng: 78.693 },
@@ -415,7 +415,7 @@ export const CITIES: Record<CityId, CityConfig> = {
       },
       {
         id: 'amb-trz-2',
-        callsign: '108-TRZ-BLS-08',
+        callsign: 'SIM-AMB-TRZ-02',
         city: 'trichy',
         type: 'BLS',
         coords: { lat: 10.785, lng: 78.712 },

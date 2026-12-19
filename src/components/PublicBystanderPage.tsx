@@ -1,5 +1,14 @@
 import React, { useRef, useState } from 'react';
-import { ArrowLeft, Camera, CheckCircle2, MapPin, Mic, ShieldAlert, Square } from 'lucide-react';
+import {
+  ArrowLeft,
+  Camera,
+  CheckCircle2,
+  LocateFixed,
+  MapPin,
+  Mic,
+  ShieldAlert,
+  Square,
+} from 'lucide-react';
 import { CITIES, checkBystanderGeofence } from '../engine';
 import type { CityId } from '../engine';
 import { BrandLogo } from './BrandLogo';
@@ -19,6 +28,8 @@ export const PublicBystanderPage: React.FC<PublicBystanderPageProps> = ({ onBack
     lat: crashCoords.lat + 0.00035,
     lng: crashCoords.lng + 0.0002,
   });
+  const [gpsStatus, setGpsStatus] = useState<string | null>(null);
+  const [gpsLoading, setGpsLoading] = useState(false);
   const [recording, setRecording] = useState(false);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [mediaError, setMediaError] = useState<string | null>(null);
@@ -27,6 +38,35 @@ export const PublicBystanderPage: React.FC<PublicBystanderPageProps> = ({ onBack
   const recorderRef = useRef<MediaRecorder | null>(null);
 
   const geofence = checkBystanderGeofence(bystanderCoords, crashCoords);
+
+  const handleUseRealGps = () => {
+    setGpsStatus(null);
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setGpsStatus('Geolocation is unsupported in this browser. Use Demo controls below.');
+      return;
+    }
+    setGpsLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setBystanderCoords({
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+        });
+        setGpsStatus(`Real GPS locked (±${Math.round(pos.coords.accuracy)} m accuracy).`);
+        setGpsLoading(false);
+        setSubmitted(false);
+      },
+      (err) => {
+        setGpsStatus(
+          err.code === err.PERMISSION_DENIED
+            ? 'Location permission denied. You can still test with Demo controls below.'
+            : 'Unable to acquire GPS fix. Try Demo controls below.',
+        );
+        setGpsLoading(false);
+      },
+      { enableHighAccuracy: true, timeout: 8000 },
+    );
+  };
 
   const handleRecordVoice = async () => {
     setMediaError(null);
@@ -95,34 +135,59 @@ export const PublicBystanderPage: React.FC<PublicBystanderPageProps> = ({ onBack
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <button
-              type="button"
-              onClick={() => {
-                setBystanderCoords({
-                  lat: crashCoords.lat + 0.00035,
-                  lng: crashCoords.lng + 0.0002,
-                });
-                setSubmitted(false);
-              }}
-              className="py-2 px-2.5 rounded-md border border-[#1FD187]/50 bg-[#1FD187]/10 text-[#1FD187] font-semibold cursor-pointer"
-            >
-              Simulate Inside 150 m
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setBystanderCoords({
-                  lat: crashCoords.lat + 0.0029,
-                  lng: crashCoords.lng,
-                });
-                setSubmitted(false);
-              }}
-              className="py-2 px-2.5 rounded-md border border-[#FF3B30]/50 bg-[#FF3B30]/10 text-[#FF3B30] font-semibold cursor-pointer"
-            >
-              Simulate Outside 150 m
-            </button>
-          </div>
+          {/* Primary Real GPS Button */}
+          <button
+            type="button"
+            disabled={gpsLoading}
+            onClick={handleUseRealGps}
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-md border border-[#FFB400]/60 bg-[#FFB400]/15 text-[#FFB400] font-display font-bold text-xs hover:bg-[#FFB400]/25 disabled:opacity-50 cursor-pointer"
+          >
+            <LocateFixed className="w-4 h-4" />
+            {gpsLoading ? 'Locating GPS...' : 'Use my real GPS'}
+          </button>
+
+          {gpsStatus && (
+            <div className="p-2 rounded bg-white/5 border border-white/15 text-[11px] font-mono-telemetry text-white/85">
+              {gpsStatus}
+            </div>
+          )}
+
+          {/* Collapsible Demo Controls */}
+          <details className="rounded-lg border border-white/15 bg-black/30 p-2.5 text-xs">
+            <summary className="cursor-pointer font-mono-telemetry text-[11px] text-white/75 select-none">
+              Demo controls (simulate geofence)
+            </summary>
+            <div className="grid grid-cols-2 gap-2 pt-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setBystanderCoords({
+                    lat: crashCoords.lat + 0.00035,
+                    lng: crashCoords.lng + 0.0002,
+                  });
+                  setGpsStatus(null);
+                  setSubmitted(false);
+                }}
+                className="py-2 px-2.5 rounded-md border border-[#1FD187]/50 bg-[#1FD187]/10 text-[#1FD187] font-semibold cursor-pointer"
+              >
+                Simulate Inside 150 m
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBystanderCoords({
+                    lat: crashCoords.lat + 0.0029,
+                    lng: crashCoords.lng,
+                  });
+                  setGpsStatus(null);
+                  setSubmitted(false);
+                }}
+                className="py-2 px-2.5 rounded-md border border-[#FF3B30]/50 bg-[#FF3B30]/10 text-[#FF3B30] font-semibold cursor-pointer"
+              >
+                Simulate Outside 150 m
+              </button>
+            </div>
+          </details>
 
           <div
             className={`p-3 rounded-lg border text-xs space-y-1 ${

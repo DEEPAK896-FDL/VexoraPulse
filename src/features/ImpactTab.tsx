@@ -8,6 +8,7 @@ import {
   REVENUE_HYPOTHESES,
   VOLUME_TARGET_RANGE_INR,
 } from '../engine';
+import { DATA_SOURCES } from '../data/sources';
 import { useVexoraStore } from '../store/useVexoraStore';
 
 export const ImpactTab: React.FC = () => {
@@ -68,7 +69,7 @@ export const ImpactTab: React.FC = () => {
           </label>
         ))}
         <div className="text-[10px] font-mono-telemetry text-white/50">
-          Source: [MoRTH/NCRB report, year] · Numbers are modelled scenario inputs.
+          {DATA_SOURCES.city_crashes.citation}
         </div>
       </div>
 

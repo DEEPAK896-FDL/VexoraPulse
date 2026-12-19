@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
 
+const SCREENSHOT_DIR = path.resolve(process.cwd(), 'docs', 'screenshots');
 const MOCK_URL = 'https://mock.supabase.co';
 const MOCK_USER = {
   id: '00000000-0000-4000-8000-000000000101',
@@ -119,7 +122,8 @@ test.describe('VexoraPulse Auth & Role Views', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/console');
 
-    // Step 1: Email
+    // Step 1: Email + capture login screenshot
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'auth-login-1440.png') });
     await page.getByPlaceholder('operator@vexorapulse.in').fill('operator@vexorapulse.in');
     await page.getByRole('button', { name: /Send Verification Code/i }).click();
 
@@ -141,6 +145,7 @@ test.describe('VexoraPulse Auth & Role Views', () => {
     // Step 4: Profile + Role selection (Rider -> tabs 1, 2, 6)
     await page.getByPlaceholder(/Karthik Sundaram/i).fill('Arun Kumar');
     await page.getByRole('radio', { name: /Two-Wheeler Rider/i }).click();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'auth-roles-1440.png') });
     await page.getByRole('button', { name: /Enter VexoraPulse Console/i }).click();
 
     await expect(page.getByTestId('role-badge')).toContainText('RIDER');
@@ -237,6 +242,9 @@ test.describe('VexoraPulse Auth & Role Views', () => {
       for (const tabId of scenario.hiddenTabs) {
         await expect(page.locator(`nav[aria-label="Sidebar Tabs"] button[aria-label^="${tabId}."]`)).toHaveCount(0);
       }
+      await page.screenshot({
+        path: path.join(SCREENSHOT_DIR, `role-${scenario.role.replace('_', '-')}-1440.png`),
+      });
     });
   }
 });

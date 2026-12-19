@@ -79,48 +79,47 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterConsole }) => {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 border-b border-[#0B0D10]/20">
+      {/* Hero Section: Enlarged Flight Recorder Card */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 border-b border-[#0B0D10]/20">
         <div className="grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-5 space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#0B0D10] text-[#FFB400] font-mono-telemetry text-xs tracking-wider uppercase">
               <ShieldCheck className="w-3.5 h-3.5 text-[#1FD187]" />
               Road Safety Hackathon · Tamil Nadu
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-[#0B0D10]">
+            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.05] text-[#0B0D10]">
               The 60-Minute Chain.
               <span className="block text-[#1F242D] mt-1">
                 No rider left waiting.
               </span>
             </h1>
-            <p className="text-lg sm:text-xl text-[#1F242D] max-w-2xl leading-relaxed">
-              <strong>VexoraPulse</strong> is an autonomous two-wheeler crash detection,
-              4G/SMS alert cascade, severity-matched trauma routing, and privacy-preserving
-              black-box system engineered for Tamil Nadu&apos;s high-risk corridors.
+            <p className="text-base sm:text-lg text-[#1F242D] leading-relaxed">
+              Autonomous two-wheeler crash detection, 4G/SMS cascade, severity-matched ER routing,
+              and zero-tracking black-box telemetry for Tamil Nadu corridors.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onEnterConsole(false)}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-[#0B0D10] text-[#F4F1EA] font-display font-bold text-base shadow-lg hover:bg-[#1a1f26] transition-transform active:scale-[0.99] cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#0B0D10] text-[#F4F1EA] font-display font-bold text-sm shadow-lg hover:bg-[#1a1f26] cursor-pointer"
               >
                 Enter Live Console
-                <ArrowRight className="w-5 h-5 text-[#FFB400]" />
+                <ArrowRight className="w-4 h-4 text-[#FFB400]" />
               </button>
               <button
                 type="button"
                 onClick={() => onEnterConsole(true)}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-md border-2 border-[#0B0D10] bg-[#FFB400] text-[#0B0D10] font-display font-bold text-base hover:bg-[#ffc333] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-md border-2 border-[#0B0D10] bg-[#FFB400] text-[#0B0D10] font-display font-bold text-sm hover:bg-[#ffc333] cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" />
-                Run 90s Autoplay Demo
+                Run 90s Demo
               </button>
             </div>
           </div>
 
-          {/* Interactive 15s Run Crash Hero */}
-          <div className="lg:col-span-5">
+          {/* Enlarged Flight Recorder Hero */}
+          <div className="lg:col-span-7">
             <RunCrashHero />
           </div>
         </div>

@@ -12,7 +12,7 @@ const STAGES = [
   { id: 'er', label: 'ER' },
 ] as const;
 
-function fmtSec(sec: number): string {
+function fmtSimSec(sec: number): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
@@ -26,12 +26,13 @@ export const ChainStrip: React.FC = () => {
     selectedHospitalId,
     dispatchStatus,
     goldenHourElapsedSec,
+    simSpeedFactor,
     baselineAssumptions,
   } = useVexoraStore();
 
   const manualBaselineMin = computeModelledManualBaselineMin(baselineAssumptions);
+  const baselineSec = Math.max(60, manualBaselineMin * 60);
 
-  // Determine highest completed stage index (0..6, or -1 if idle)
   let completedIdx = -1;
   if (buzzerActive || crashTriggered) completedIdx = 1;
   if (crashTriggered && cascadeDeliveredVia) completedIdx = 2;
@@ -40,7 +41,11 @@ export const ChainStrip: React.FC = () => {
   if (dispatchStatus === 'on_scene' || dispatchStatus === 'to_hospital') completedIdx = 5;
   if (dispatchStatus === 'arrived') completedIdx = 6;
 
-  const progressPct = completedIdx < 0 ? 0 : Math.round(((completedIdx + 1) / STAGES.length) * 100);
+  // Progress bar = simulated elapsed / modelled manual baseline
+  const progressPct =
+    completedIdx < 0
+      ? 0
+      : Math.min(100, Math.max(4, Math.round((goldenHourElapsedSec / baselineSec) * 100)));
 
   return (
     <div
@@ -52,6 +57,10 @@ export const ChainStrip: React.FC = () => {
           {STAGES.map((stage, idx) => {
             const done = idx <= completedIdx;
             const current = idx === completedIdx + 1 && completedIdx >= 0;
+            const stageSimSec =
+              idx === 0
+                ? 0
+                : Math.min(goldenHourElapsedSec, idx * simSpeedFactor * 2);
             return (
               <div key={stage.id} className="flex items-center gap-1.5 shrink-0">
                 <div
@@ -65,11 +74,7 @@ export const ChainStrip: React.FC = () => {
                 >
                   <span>{idx + 1}.</span>
                   <span>{stage.label}</span>
-                  {done && (
-                    <span className="text-[9px] opacity-85">
-                      {idx === 0 ? '00:00' : fmtSec(Math.min(goldenHourElapsedSec, idx * 3))}
-                    </span>
-                  )}
+                  {done && <span className="text-[9px] opacity-85">{fmtSimSec(stageSimSec)}</span>}
                 </div>
                 {idx < STAGES.length - 1 && (
                   <span className="text-white/25 text-[10px]" aria-hidden="true">
@@ -81,14 +86,14 @@ export const ChainStrip: React.FC = () => {
           })}
         </div>
 
-        {/* Ghost bar comparing against modelled manual 108 baseline */}
+        {/* Ghost bar = simulated elapsed / modelled manual baseline */}
         <div className="hidden lg:flex items-center gap-2 shrink-0 font-mono-telemetry text-[10px]">
-          <span className="text-white/60">
+          <span className="text-white/65">
             {completedIdx < 0
               ? `READY · ${manualBaselineMin}m manual 108 ghost (modelled)`
-              : `${fmtSec(goldenHourElapsedSec)} vs ${manualBaselineMin}m manual (modelled)`}
+              : `SIM ${fmtSimSec(goldenHourElapsedSec)} / ${manualBaselineMin}m (demo x${simSpeedFactor})`}
           </span>
-          <div className="relative w-24 h-2 rounded-full bg-white/10 overflow-hidden">
+          <div className="relative w-28 h-2 rounded-full bg-white/10 overflow-hidden">
             <div
               className="absolute inset-y-0 left-0 bg-white/20"
               style={{ width: '100%' }}

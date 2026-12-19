@@ -164,9 +164,12 @@ test.describe('VexoraPulse Live Browser E2E', () => {
     await page.getByRole('button', { name: /6\. QR SOS/i }).click();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'bystander-qr-390.png') });
 
-    // Public /sos route verification at 390px
+    // Public /sos route verification at 390px (Real GPS + collapsible Demo controls)
     await page.goto('/sos?bike=TN37-VP-104&city=coimbatore');
     await expect(page.getByText('No-Install Bystander SOS')).toBeVisible();
+    await expect(page.getByRole('button', { name: /Use my real GPS/i })).toBeVisible();
+    await page.getByText(/Demo controls/i).click();
+    await expect(page.getByRole('button', { name: /Simulate Inside 150 m/i })).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'public-sos-390.png') });
 
     const appErrors = consoleErrors.filter(
@@ -182,7 +185,7 @@ test.describe('VexoraPulse Live Browser E2E', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    await page.getByRole('button', { name: /Run 90s Autoplay Demo/i }).click();
+    await page.getByRole('button', { name: /Run 90s Demo/i }).click();
     await expect(page.getByText(/90s Autoplay Demo · Synced/i)).toBeVisible();
 
     await expect(page.getByText(/Demo Complete/i)).toBeVisible({ timeout: 110_000 });

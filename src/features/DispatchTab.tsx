@@ -129,7 +129,11 @@ export const DispatchTab: React.FC = () => {
 
       {goldenHourStopped && (
         <div className="rounded-lg border border-[#1FD187] bg-[#1FD187]/15 p-3 text-[#1FD187] font-semibold">
-          Rider arrived at ER. Golden Hour Clock stopped at {goldenHourElapsedSec}s.
+          Rider arrived at ER. Golden Hour Clock stopped at SIM{' '}
+          {Math.floor(goldenHourElapsedSec / 60)
+            .toString()
+            .padStart(2, '0')}
+          :{(goldenHourElapsedSec % 60).toString().padStart(2, '0')}.
         </div>
       )}
     </div>

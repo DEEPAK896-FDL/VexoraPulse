@@ -12,6 +12,7 @@ export default defineConfig({
           'vendor-leaflet': ['leaflet'],
           'vendor-recharts': ['recharts'],
           'vendor-motion': ['framer-motion'],
+          'vendor-supabase': ['@supabase/supabase-js'],
         },
       },
     },

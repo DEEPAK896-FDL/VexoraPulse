@@ -8,3 +8,4 @@ logs
 playwright-report
 test-results
 .lighthouseci
+*.tsbuildinfo

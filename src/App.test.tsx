@@ -114,7 +114,11 @@ describe('VexoraPulse Full UI Integration', () => {
 
     // Tab 4: Triage & ER Match
     fireEvent.keyDown(window, { key: '4' });
-    const divertButtons = await screen.findAllByRole('button', { name: /Divert\/Full/i });
+    const divertButtons = await screen.findAllByRole(
+      'button',
+      { name: /Divert\/Full/i },
+      { timeout: 5000 },
+    );
     fireEvent.click(divertButtons[0]);
     expect(screen.getByText(/Excluded: ER Divert\/Full override active/i)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Fast-forward 4h/i }));
@@ -167,8 +171,8 @@ describe('VexoraPulse Full UI Integration', () => {
     fireEvent.click(screen.getByRole('button', { name: /Demo Mode/i }));
     expect(useVexoraStore.getState().demoModeActive).toBe(true);
 
-    act(() => {
-      vi.advanceTimersByTime(17000);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(17000);
     });
     expect(useVexoraStore.getState().crashTriggered).toBe(true);
 

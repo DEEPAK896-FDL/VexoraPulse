@@ -175,7 +175,7 @@ describe('Hospital Triage, Explainable Ranking & 4h Heartbeat TTL', () => {
     const excluded = ranked.filter((r) => !r.eligible);
 
     expect(eligible.length).toBeGreaterThan(0);
-    expect(excluded.some((e) => e.hospital.id === 'cbe-ganga')).toBe(true);
+    expect(excluded.some((e) => e.hospital.id === 'cbe-west-ortho')).toBe(true);
     expect(excluded.some((e) => e.hospital.id === 'cbe-clinic')).toBe(true);
     expect(eligible[0].selectionReasons.length).toBeGreaterThan(0);
   });
@@ -183,12 +183,12 @@ describe('Hospital Triage, Explainable Ranking & 4h Heartbeat TTL', () => {
   it('excludes hospital immediately when ER Divert/Full override is toggled', () => {
     const cbe = CITIES.coimbatore;
     const modified = cbe.hospitals.map((h) =>
-      h.id === 'cbe-psg' ? { ...h, divertOverride: true } : h,
+      h.id === 'cbe-peelamedu-er' ? { ...h, divertOverride: true } : h,
     );
     const ranked = rankHospitalsForCrash(modified, cbe.defaultCrashCoords, 'Critical');
-    const psg = ranked.find((r) => r.hospital.id === 'cbe-psg');
-    expect(psg?.eligible).toBe(false);
-    expect(psg?.exclusionReasons[0]).toContain('Divert/Full');
+    const target = ranked.find((r) => r.hospital.id === 'cbe-peelamedu-er');
+    expect(target?.eligible).toBe(false);
+    expect(target?.exclusionReasons[0]).toContain('Divert/Full');
   });
 
   it('auto-expires all hospitals when fast-forwarded 4 hours (>= 14400s)', () => {
