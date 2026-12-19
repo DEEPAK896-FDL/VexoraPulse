@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SCREENSHOT_DIR = path.resolve(process.cwd(), 'docs', 'screenshots');
+const SCREENSHOT_DIR = path.resolve(process.cwd(), '..', 'docs', 'screenshots');
 const MOCK_URL = 'https://mock.supabase.co';
 const MOCK_USER = {
   id: '00000000-0000-4000-8000-000000000101',

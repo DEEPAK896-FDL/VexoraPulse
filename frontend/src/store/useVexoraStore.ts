@@ -35,6 +35,11 @@ import type {
 } from '../engine';
 import { isTabAllowedForRole, ROLE_META } from '../features/auth/roles';
 import type { UserRole } from '../features/auth/roles';
+import {
+  createDataSourceAdapter,
+  getConfiguredDataSourceMode,
+  type DataSourceMode,
+} from '../api';
 
 const SIDEBAR_STORAGE_KEY = 'vexorapulse_sidebar_state';
 
@@ -77,6 +82,8 @@ export interface VexoraStore {
   activeTab: number; // 1..8
   userRole: UserRole;
   userDisplayName: string;
+  dataSourceMode: DataSourceMode;
+  apiOfflineFallback: boolean;
 
   // Telemetry & Decision Lab
   telemetry: TelemetryInput;
@@ -142,6 +149,7 @@ export interface VexoraStore {
   setSidebarWidth: (width: number) => void;
   setActiveTab: (tab: number) => void;
   setUserSession: (role: UserRole, displayName: string) => void;
+  setApiOfflineFallback: (offline: boolean) => void;
   setOfflineMapMode: (offline: boolean) => void;
 
   updateTelemetry: (partial: Partial<TelemetryInput>) => void;
@@ -192,6 +200,8 @@ export const useVexoraStore = create<VexoraStore>((set, get) => ({
   activeTab: 1,
   userRole: 'judge',
   userDisplayName: 'Judge (Demo)',
+  dataSourceMode: getConfiguredDataSourceMode(),
+  apiOfflineFallback: false,
 
   telemetry: initialTelemetry,
   activePreset: 'pothole',
@@ -312,6 +322,8 @@ export const useVexoraStore = create<VexoraStore>((set, get) => ({
     const nextTab = allowed.includes(current) ? current : allowed[0];
     set({ userRole: role, userDisplayName: displayName, activeTab: nextTab });
   },
+
+  setApiOfflineFallback: (offline) => set({ apiOfflineFallback: offline }),
 
   setOfflineMapMode: (offline) => set({ offlineMapMode: offline }),
 
@@ -456,8 +468,10 @@ export const useVexoraStore = create<VexoraStore>((set, get) => ({
   },
 
   toggleHospitalDivert: (hospitalId) => {
+    const target = get().hospitals.find((h) => h.id === hospitalId);
+    const nextDivert = target ? !target.divertOverride : true;
     const hospitals = get().hospitals.map((h) =>
-      h.id === hospitalId ? { ...h, divertOverride: !h.divertOverride } : h,
+      h.id === hospitalId ? { ...h, divertOverride: nextDivert } : h,
     );
     const ranked = rankHospitalsForCrash(
       hospitals,
@@ -469,6 +483,11 @@ export const useVexoraStore = create<VexoraStore>((set, get) => ({
       rankedHospitals: ranked,
       selectedHospitalId: ranked.find((r) => r.eligible)?.hospital.id ?? null,
     });
+
+    if (get().dataSourceMode === 'api' && !get().demoModeActive) {
+      const adapter = createDataSourceAdapter(() => get().setApiOfflineFallback(true));
+      void adapter.toggleDivert(hospitalId, nextDivert);
+    }
   },
 
   fastForward4Hours: () => {

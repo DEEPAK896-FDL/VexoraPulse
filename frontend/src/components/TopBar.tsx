@@ -49,6 +49,8 @@ export const TopBar: React.FC<TopBarProps> = ({ onSignOut }) => {
     exitToLanding,
     userRole,
     userDisplayName,
+    dataSourceMode,
+    apiOfflineFallback,
   } = useVexoraStore();
 
   const [showBaselinePopover, setShowBaselinePopover] = useState(false);
@@ -229,6 +231,14 @@ export const TopBar: React.FC<TopBarProps> = ({ onSignOut }) => {
 
       {/* Row 2 on 390px / Right cluster on md+ (1024px+): Network + Demo Mode + Reset + Role Badge */}
       <div className="flex items-center justify-between md:justify-end gap-1.5 shrink-0">
+        {dataSourceMode === 'api' && apiOfflineFallback && (
+          <span
+            data-testid="api-offline-chip"
+            className="inline-flex items-center px-2 py-1 rounded-md border border-[#FFB400]/50 bg-[#FFB400]/15 text-[#FFB400] font-mono-telemetry text-[10px] font-bold whitespace-nowrap"
+          >
+            API offline - simulation
+          </span>
+        )}
         <div className="flex items-center gap-1.5">
           <button
             type="button"
