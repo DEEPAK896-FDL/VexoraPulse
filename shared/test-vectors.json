@@ -1,0 +1,77 @@
+{
+  "crash_cases": [
+    {
+      "name": "preset_pothole",
+      "input": { "speedKmh": 38, "impactG": 3.2, "tiltDeg": 14, "gyroDegPerSec": 28, "gpsDriftKmh": 2, "sustainSeconds": 0 },
+      "expected": { "path": "IGNORED", "triggered": false, "requiresBuzzerCountdown": false, "severity": "Low" }
+    },
+    {
+      "name": "preset_flyover_drift",
+      "input": { "speedKmh": 46, "impactG": 0.8, "tiltDeg": 8, "gyroDegPerSec": 12, "gpsDriftKmh": 42, "sustainSeconds": 0 },
+      "expected": { "path": "IGNORED", "triggered": false, "requiresBuzzerCountdown": false, "severity": "Low" }
+    },
+    {
+      "name": "preset_slide_fall",
+      "input": { "speedKmh": 48, "impactG": 5.4, "tiltDeg": 78, "gyroDegPerSec": 1.8, "gpsDriftKmh": 4, "sustainSeconds": 10 },
+      "expected": { "path": "PATH_A", "triggered": true, "requiresBuzzerCountdown": true, "severity": "Moderate" }
+    },
+    {
+      "name": "preset_high_speed_ejection",
+      "input": { "speedKmh": 76, "impactG": 11.4, "tiltDeg": 42, "gyroDegPerSec": 1.2, "gpsDriftKmh": 5, "sustainSeconds": 10 },
+      "expected": { "path": "PATH_B", "triggered": true, "requiresBuzzerCountdown": false, "severity": "Critical" }
+    },
+    {
+      "name": "edge_exact_4G_path_a",
+      "input": { "speedKmh": 40, "impactG": 4.0, "tiltDeg": 61, "gyroDegPerSec": 4.9, "gpsDriftKmh": 0, "sustainSeconds": 10 },
+      "expected": { "path": "PATH_A", "triggered": true, "requiresBuzzerCountdown": true, "severity": "Moderate" }
+    },
+    {
+      "name": "edge_exact_7G_stays_path_a",
+      "input": { "speedKmh": 50, "impactG": 7.0, "tiltDeg": 70, "gyroDegPerSec": 2.0, "gpsDriftKmh": 0, "sustainSeconds": 10 },
+      "expected": { "path": "PATH_A", "triggered": true, "requiresBuzzerCountdown": true, "severity": "Moderate" }
+    },
+    {
+      "name": "edge_exact_60deg_fails_path_a",
+      "input": { "speedKmh": 50, "impactG": 5.5, "tiltDeg": 60, "gyroDegPerSec": 2.0, "gpsDriftKmh": 0, "sustainSeconds": 10 },
+      "expected": { "path": "IGNORED", "triggered": false, "requiresBuzzerCountdown": false, "severity": "Moderate" }
+    },
+    {
+      "name": "edge_exact_5deg_per_sec_fails_immobility",
+      "input": { "speedKmh": 50, "impactG": 9.0, "tiltDeg": 80, "gyroDegPerSec": 5.0, "gpsDriftKmh": 0, "sustainSeconds": 10 },
+      "expected": { "path": "IGNORED", "triggered": false, "requiresBuzzerCountdown": false, "severity": "Critical" }
+    }
+  ],
+  "sms_case": {
+    "bikeId": "TN37-VP-104",
+    "city": "coimbatore",
+    "coords": { "lat": 11.0246, "lng": 76.9825 },
+    "impactG": 11.4,
+    "severity": "Critical",
+    "path": "PATH_B",
+    "timestampIso": "2026-12-19T14:30:00.000Z"
+  },
+  "geofence_cases": [
+    {
+      "name": "inside_149m",
+      "crash": { "lat": 11.0246, "lng": 76.9825 },
+      "bystander": { "lat": 11.02594, "lng": 76.9825 },
+      "expectedAllowed": true
+    },
+    {
+      "name": "boundary_150m",
+      "crash": { "lat": 11.0246, "lng": 76.9825 },
+      "bystander": { "lat": 11.025949, "lng": 76.9825 },
+      "expectedAllowed": true
+    },
+    {
+      "name": "outside_151m",
+      "crash": { "lat": 11.0246, "lng": 76.9825 },
+      "bystander": { "lat": 11.02596, "lng": 76.9825 },
+      "expectedAllowed": false
+    }
+  ],
+  "heartbeat_cases": [
+    { "ageSec": 14340, "label": "3h59m", "expectedExpired": false },
+    { "ageSec": 14460, "label": "4h01m", "expectedExpired": true }
+  ]
+}
