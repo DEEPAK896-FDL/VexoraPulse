@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 64" fill="none" role="img" aria-label="VexoraPulse Logo">
+  <rect width="340" height="64" rx="12" fill="#0B0D10"/>
+  <rect x="1.5" y="1.5" width="337" height="61" rx="10.5" stroke="#FFB400" stroke-opacity="0.4" stroke-width="1.5"/>
+  <!-- Icon -->
+  <rect x="12" y="12" width="40" height="40" rx="9" fill="#12161C" stroke="#FFB400" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M17 34H23L26.5 26L30.5 41L34.5 20L38.5 37L41 34H47" stroke="#FFB400" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34.5" cy="20" r="2.5" fill="#FF3B30"/>
+  <circle cx="47" cy="34" r="2" fill="#1FD187"/>
+  <!-- Wordmark: VexoraPulse (one word) -->
+  <text x="66" y="37" fill="#F4F1EA" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="800" letter-spacing="-0.5">Vexora<tspan fill="#FFB400">Pulse</tspan></text>
+  <!-- ECG Spike accent -->
+  <path d="M226 31H242L247 22L253 40L259 16L265 36L269 31H322" stroke="#FF3B30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="66" y="51" fill="#F4F1EA" fill-opacity="0.7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1.6">NO RIDER LEFT WAITING</text>
+</svg>
